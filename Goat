@@ -1,0 +1,16 @@
+import asyncio
+import gradium
+
+async def main():
+    client = gradium.client.GradiumClient(api_key="your-api-key")
+
+    result = await client.tts(
+        setup={"voice_id": "Bla6SbVMczYnOhfK", "output_format": "wav"},
+        text="Welcome to Gradium! Transform your text into natural-sounding speech in seconds."
+    )
+
+    with open("welcome.wav", "wb") as f:
+        f.write(result.raw_data)
+
+if __name__ == "__main__":
+    asyncio.run(main())
